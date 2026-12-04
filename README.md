@@ -13,14 +13,14 @@
 
 | Workflow | 目标设备 | 架构 / 编译参数 |
 |---|---|---|
-| `build-tinc.yml` | 小米 BE3600 | ARMv7 硬浮点，`-march=armv7-a -mthumb -mfpu=neon-vfpv3` |
-| `tinc-buildv2.yml` | 小米 BE3600 | 同上，v2 迭代版 |
-| `bulid-tinc-v2.1.yml` | 小米 BE3600 | ARMv7 硬浮点，`-mcpu=cortex-a53 -mfpu=neon-vfpv3` |
-| `ax5400.yml` | 红米 AX5400（IPQ60xx） | ARMv7 硬浮点，`-mcpu=cortex-a53 -mfpu=neon-vfpv4` |
-| `reproduce-tincd-build-mipsel (4).yml` | 小米路由 4A 千兆（MT7621A） | MIPS32r2 小端，软浮点 |
-| `reproduce-tincd-build-mipsel-lto.yml` | 同上 | 同上，额外开 `-flto` 链接时优化 |
+| `build-tinc-be3600.yml` | 小米 BE3600 | ARMv7 硬浮点，`-march=armv7-a -mthumb -mfpu=neon-vfpv3` |
+| `build-tinc-be3600-v2.yml` | 小米 BE3600 | 同上，v2 迭代版 |
+| `build-tinc-be3600-v2.1.yml` | 小米 BE3600 | ARMv7 硬浮点，`-mcpu=cortex-a53 -mfpu=neon-vfpv3` |
+| `build-tinc-ax5400.yml` | 红米 AX5400（IPQ60xx） | ARMv7 硬浮点，`-mcpu=cortex-a53 -mfpu=neon-vfpv4` |
+| `build-tinc-xiaomi4a-mipsel.yml` | 小米路由 4A 千兆（MT7621A） | MIPS32r2 小端，软浮点 |
+| `build-tinc-xiaomi4a-mipsel-lto.yml` | 同上 | 同上，额外开 `-flto` 链接时优化 |
 
-全部是 `workflow_dispatch` 手动触发（文件名早期命名比较随意，`bulid-` 是笔误、`(4)` 是重复下载留下的后缀，先按现状标注），跑完在 Actions 的 artifact 里取二进制。
+全部是 `workflow_dispatch` 手动触发，命名统一为 `build-tinc-{机型}.yml`，跑完在 Actions 的 artifact 里取二进制。
 
 ## 使用
 
